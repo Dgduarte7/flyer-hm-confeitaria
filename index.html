@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!--
+  Galeria do projeto HM Confeitaria: mostra cada flyer (PNG) e o vídeo (MP4) lado a lado.
+  Os flyers em si são as páginas flyer-*.html, em 1080x1920 (formato stories);
+  os PNG e MP4 são gerados a partir delas com video-render/render.js.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HM Confeitaria · Flyers 3D e vídeos</title>
+<meta name="description" content="Flyers 3D e vídeos de 15 s para os stories de uma confeitaria, usando as fotos do próprio Instagram da cliente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;600&display=swap">
+<style>
+  :root{--bg:#fbe9ec;--card:#fff6f7;--ink:#2b1620;--mut:#7a5563;--acc:#c2477a;--acc2:#5a3426}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif}
+  header,main,footer{max-width:1100px;margin:0 auto;padding:0 20px}
+  header{padding-top:48px;padding-bottom:24px;text-align:center}
+  h1{font-family:"Lobster",cursive;font-weight:400;font-size:clamp(40px,7vw,72px);line-height:1;margin:0;color:var(--acc)}
+  .sub{font-weight:600;color:var(--acc2);margin:.3em 0 1em;letter-spacing:.04em;text-transform:uppercase;font-size:14px}
+  header p{max-width:640px;margin:0 auto;color:var(--mut)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+  .tags span{border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:3px 12px;font-size:13px}
+  /* Um card por peça: flyer e vídeo lado a lado (empilham no celular) */
+  .item{background:var(--card);border-radius:20px;padding:22px;margin:22px 0;box-shadow:0 10px 30px -18px rgba(0,0,0,.5)}
+  .item h2,.orig h2{margin:0 0 14px;font-size:22px}
+  .media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:640px}
+  figure{margin:0}
+  img,video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#0003}
+  figcaption{font-size:13px;color:var(--mut);margin-top:6px;text-align:center}
+  .src{display:inline-block;margin-top:14px;color:var(--acc);font-weight:600;text-decoration:none}
+  .src:hover{text-decoration:underline}
+  .orig{margin:40px 0} .orig p{color:var(--mut);margin:0 0 14px}
+  .orig .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .orig img{aspect-ratio:auto;object-fit:contain}
+  footer{padding:30px 20px 50px;text-align:center;color:var(--mut);font-size:14px}
+  footer a{color:var(--acc)}
+  @media(max-width:640px){.media,.orig .row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>HM Confeitaria</h1>
+  <div class="sub">Doces, bolos e salgados</div>
+  <p>Flyers 3D e vídeos de 15 s para os stories de uma confeitaria, usando as fotos do próprio Instagram da cliente. Cada peça é uma página HTML + CSS com efeito 3D, exportada como imagem e vídeo no formato dos stories (1080×1920).</p>
+  <div class="tags"><span>HTML</span><span>CSS 3D</span><span>JavaScript</span><span>Node.js</span><span>Puppeteer</span><span>WebCodecs</span></div>
+</header>
+<main>
+    <article class="item">
+      <h2>Docinhos</h2>
+      <div class="media">
+        <figure><img src="flyer-doces.png" alt="Flyer Docinhos" loading="lazy" width="1080" height="1920"><figcaption>Flyer (PNG)</figcaption></figure>
+        <figure><video src="video-doces.mp4" poster="flyer-doces.png" controls muted playsinline preload="none" width="1080" height="1920"></video><figcaption>Vídeo (MP4)</figcaption></figure>
+      </div>
+      <a class="src" href="https://github.com/Dgduarte7/flyer-hm-confeitaria/blob/main/flyer-doces.html">Ver o código (flyer-doces.html) →</a>
+    </article>
+    <article class="item">
+      <h2>Bolos</h2>
+      <div class="media">
+        <figure><img src="flyer-bolos.png" alt="Flyer Bolos" loading="lazy" width="1080" height="1920"><figcaption>Flyer (PNG)</figcaption></figure>
+        <figure><video src="video-bolos.mp4" poster="flyer-bolos.png" controls muted playsinline preload="none" width="1080" height="1920"></video><figcaption>Vídeo (MP4)</figcaption></figure>
+      </div>
+      <a class="src" href="https://github.com/Dgduarte7/flyer-hm-confeitaria/blob/main/flyer-bolos.html">Ver o código (flyer-bolos.html) →</a>
+    </article>
+    <article class="item">
+      <h2>Salgados e festa na caixa</h2>
+      <div class="media">
+        <figure><img src="flyer-salgados.png" alt="Flyer Salgados e festa na caixa" loading="lazy" width="1080" height="1920"><figcaption>Flyer (PNG)</figcaption></figure>
+        <figure><video src="video-salgados.mp4" poster="flyer-salgados.png" controls muted playsinline preload="none" width="1080" height="1920"></video><figcaption>Vídeo (MP4)</figcaption></figure>
+      </div>
+      <a class="src" href="https://github.com/Dgduarte7/flyer-hm-confeitaria/blob/main/flyer-salgados.html">Ver o código (flyer-salgados.html) →</a>
+    </article>
+</main>
+<footer>
+  Feito por <b>Douglas Duarte</b> · <a href="https://github.com/Dgduarte7/flyer-hm-confeitaria">Código no GitHub</a> · <a href="https://github.com/Dgduarte7">Outros projetos</a>
+</footer>
+</body>
+</html>

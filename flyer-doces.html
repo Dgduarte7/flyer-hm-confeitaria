@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Flyer 3D – HM Confeitaria – Docinhos</title>
+<!--
+  Docinhos (brigadeiros, copos, vulcãozinhos). Fotos recortadas em CSS por hm.js (data-crop); visual em hm.css; ?video liga as animações.
+  PNG: node video-render/render.js png flyer-doces.html flyer-doces.png
+  MP4: node video-render/render.js video "flyer-doces.html?video" video-doces.mp4 15
+-->
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@600;700;800;900&display=block" rel="stylesheet">
+<link rel="stylesheet" href="hm.css">
+<link rel="stylesheet" href="anim.css">
+<link rel="stylesheet" href="hm-anim.css">
+<style>
+  .hero{position:relative;z-index:2;width:1080px;height:250px;margin-top:40px;perspective:1200px}
+  .tray{position:absolute;left:190px;top:14px;width:700px;height:236px;transform:rotateX(10deg)}
+  .glow{position:absolute;left:190px;top:-30px;width:700px;height:300px;border-radius:50%;
+    background:radial-gradient(ellipse,rgba(255,255,255,.95),rgba(255,255,255,0) 68%)}
+  .hero .seal{right:60px;top:-40px}
+
+  .duo{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:28px;width:1000px;margin:56px auto 0;perspective:1400px}
+  .duo .panel{height:272px;padding:20px 22px}
+  .duo .panel:nth-child(1){transform:rotateY(8deg)}
+  .duo .panel:nth-child(2){transform:rotateY(-8deg)}
+  .duo .ribbon{font-size:22px;letter-spacing:1px}
+  .duo h2{margin-top:8px;font-size:48px}
+  .duo .flav{padding-right:150px}
+  .duo .flav span{font-size:21px;padding:8px 13px}
+  .duo .bub{position:absolute;right:-18px;bottom:-22px;width:160px;height:160px}
+  .duo .flav{margin-top:12px;gap:8px}
+
+  .trio{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;width:1000px;margin:100px auto 0;perspective:1600px}
+  .trio .panel{height:236px;padding:108px 14px 0;text-align:center}
+  .trio .panel:nth-child(1){transform:rotateY(10deg)}
+  .trio .panel:nth-child(3){transform:rotateY(-10deg)}
+  .trio .photo{position:absolute;left:50%;top:-74px;width:240px;height:160px;margin-left:-120px}
+  .trio h2{font-size:38px;line-height:1;white-space:nowrap}
+  .trio .desc{margin-top:6px;font-size:19px;line-height:1.25}
+</style>
+</head>
+<body>
+<div class="flyer" data-slam="2.05" data-ring-y="420" data-sway="9.6" data-sweeps="2.35,9.9,13.6">
+  <div class="rays"></div>
+  <div class="dots-bg"></div>
+
+  <header>
+    <div class="brandrow">
+      <div class="logo a-badge" style="--t:.3s"></div>
+      <div class="brand">
+        <small class="a-fade" style="--t:.7s">CONFEITARIA ARTESANAL</small>
+        <span class="x3d a-zoom" style="--t:.9s" data-text="HM Confeitaria">HM Confeitaria</span>
+      </div>
+    </div>
+    <div class="title-wrap"><h1 class="x3d a-slam" style="--t:1.6s" data-text="Docinhos">Docinhos</h1></div>
+    <div class="tagline a-fade" style="--t:2.6s">Tradicionais <b>&amp;</b> gourmet</div>
+  </header>
+
+  <section class="hero">
+    <div class="glow a-bounce" style="--t:3s"></div>
+    <div class="tray photo a-rise" style="--t:3s" data-crop="post01 6 364 376 136"></div>
+    <div class="seal a-seal" style="--t:3.6s">Feito com<b>amor</b></div>
+  </section>
+
+  <section class="duo">
+    <article class="panel a-cardL" style="--t:4.4s">
+      <span class="ribbon">Brigadeiros</span>
+      <h2>Tradicionais</h2>
+      <div class="flav">
+        <span class="a-pop" style="--t:4.9s">Brigadeiro</span><span class="a-pop" style="--t:5s">Branquinho</span>
+        <span class="a-pop" style="--t:5.1s">Beijinho</span><span class="a-pop" style="--t:5.2s">Morango</span>
+      </div>
+      <div class="bub photo round a-wiggle" style="--t:5.3s" data-crop="post01 238 362 132 130"></div>
+    </article>
+    <article class="panel a-cardR" style="--t:4.7s">
+      <span class="ribbon">Brigadeiros</span>
+      <h2>Gourmet</h2>
+      <div class="flav">
+        <span class="a-pop" style="--t:5.4s">Ninho</span><span class="a-pop" style="--t:5.5s">Paçoca</span>
+        <span class="a-pop" style="--t:5.6s">Óreo</span><span class="a-pop" style="--t:5.7s">Branquinho</span>
+        <span class="a-pop" style="--t:5.8s">Ninho c/ Nutella</span>
+      </div>
+      <div class="bub photo round a-wiggle" style="--t:5.9s" data-crop="post07 40 120 200 200"></div>
+    </article>
+  </section>
+
+  <section class="trio">
+    <article class="panel a-cardL" style="--t:6.6s">
+      <div class="photo a-bounce" style="--t:6.9s" data-crop="post11 120 526 60 44"></div>
+      <h2>Vulcãozinhos</h2>
+      <div class="desc">Ninho c/ Nutella, Churros, Prestígio, Óreo <b>e muito mais!</b></div>
+    </article>
+    <article class="panel a-cardU" style="--t:7.3s">
+      <div class="photo a-bounce" style="--t:7.6s" data-crop="hl-copos 0 56 150 96"></div>
+      <h2 style="font-size:34px">Copo Felicidade</h2>
+      <div class="desc">Camadas de <b>puro sabor</b> no copinho</div>
+    </article>
+    <article class="panel a-cardR" style="--t:8s">
+      <div class="photo a-bounce" style="--t:8.3s" data-crop="post11 312 520 134 64"></div>
+      <h2>Fondue</h2>
+      <div class="desc">No pote, na caixa, na petisqueira <b>ou na barca</b></div>
+    </article>
+  </section>
+
+  <section class="cta">
+    <div class="agenda a-fade" style="--t:11.4s">Agenda de janeiro aberta!</div>
+    <div class="btn a-cta" style="--t:11.8s">Faça sua encomenda</div>
+    <div class="contact a-fade" style="--t:12.6s"></div>
+  </section>
+</div>
+<script src="hm.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Flyer 3D – HM Confeitaria – Bolos</title>
+<!--
+  Bolos (tamanhos, massas, recheios e coberturas). Fotos recortadas por hm.js (data-crop); ?video liga as animações.
+  PNG: node video-render/render.js png flyer-bolos.html flyer-bolos.png
+  MP4: node video-render/render.js video "flyer-bolos.html?video" video-bolos.mp4 15
+-->
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@600;700;800;900&display=block" rel="stylesheet">
+<link rel="stylesheet" href="hm.css">
+<link rel="stylesheet" href="anim.css">
+<link rel="stylesheet" href="hm-anim.css">
+<style>
+  .bolos h1.x3d{font-size:212px;line-height:.98}
+  .hero{position:relative;z-index:2;width:1080px;height:262px;margin-top:38px;perspective:1300px}
+  .hero .glow{position:absolute;left:140px;top:-30px;width:800px;height:340px;border-radius:50%;
+    background:radial-gradient(ellipse,rgba(255,255,255,.95),rgba(255,255,255,0) 68%)}
+  .cake1{position:absolute;left:80px;top:10px;width:420px;height:250px;transform:rotateY(14deg) rotateZ(-2deg)}
+  .cake2{position:absolute;right:80px;top:10px;width:420px;height:250px;transform:rotateY(-14deg) rotateZ(2deg)}
+  .hero .seal{left:50%;margin-left:-85px;top:78px}
+
+  .sizes{position:relative;z-index:2;text-align:center;margin-top:44px}
+  .tokens{display:flex;justify-content:center;gap:28px;margin-top:18px}
+  .tok{width:128px;height:128px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 35% 28%,#fff,#ffe3eb 45%,#ffb3c7);color:var(--choc2);
+    box-shadow:0 0 0 5px var(--rose3),0 12px 0 5px var(--rose5),0 26px 26px rgba(126,27,61,.4),inset 0 -8px 14px rgba(236,97,137,.3);
+    font:800 19px/1 'Poppins',sans-serif;text-transform:uppercase;letter-spacing:1px}
+  .tok b{font:400 58px/1 'Lobster',cursive;color:var(--rose4);text-shadow:0 3px 0 var(--rose1),0 5px 0 rgba(126,27,61,.3)}
+
+  .monte{position:relative;z-index:2;width:1000px;margin:48px auto 0;height:254px;perspective:1400px}
+  .monte .panel{position:absolute;left:0;top:0;width:740px;height:254px;padding:16px 24px;transform:rotateY(6deg)}
+  .monte h2{font-size:46px}
+  .cols{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:16px;margin-top:8px}
+  .cols h3{display:inline-block;padding:7px 14px;border-radius:10px;background:var(--choc2);color:#fff;
+    font:800 20px/1 'Poppins',sans-serif;letter-spacing:2px;box-shadow:0 4px 0 var(--choc4)}
+  .cols ul{list-style:none;margin-top:10px}
+  .cols li{font:700 20px/1.3 'Poppins',sans-serif;color:var(--choc2);white-space:nowrap}
+  .cols li::before{content:"♥";color:var(--rose3);margin-right:7px;font-size:16px}
+  .slice{position:absolute;right:-14px;top:6px;width:290px;height:240px;transform:rotateY(-10deg)}
+
+  .caseiros{position:relative;z-index:2;width:1000px;margin:40px auto 0;perspective:1400px}
+  .caseiros .panel{padding:16px 22px 18px;transform:rotateX(8deg)}
+  .caseiros .head{display:flex;align-items:center;gap:16px}
+  .caseiros h2{font-size:44px}
+  .caseiros .head .note{margin-left:auto;font:700 19px/1.2 Poppins,sans-serif;color:var(--rose4);text-align:right}
+  .caseiros .flav{margin-top:12px;gap:8px;flex-wrap:nowrap}
+  .caseiros .flav span{font-size:20px;padding:8px 12px}
+  .caseiros .desc{margin-top:12px;font-size:21px}
+</style>
+</head>
+<body>
+<div class="flyer bolos" data-slam="2.05" data-ring-y="430" data-sway="9.6" data-sweeps="2.35,9.9,13.6">
+  <div class="rays"></div>
+  <div class="dots-bg"></div>
+
+  <header>
+    <div class="brandrow">
+      <div class="logo a-badge" style="--t:.3s"></div>
+      <div class="brand">
+        <small class="a-fade" style="--t:.7s">CONFEITARIA ARTESANAL</small>
+        <span class="x3d a-zoom" style="--t:.9s" data-text="HM Confeitaria">HM Confeitaria</span>
+      </div>
+    </div>
+    <div class="title-wrap"><h1 class="x3d a-slam" style="--t:1.6s" data-text="Bolos">Bolos</h1></div>
+    <div class="tagline a-fade" style="--t:2.6s">Para todas as <b>ocasiões</b></div>
+  </header>
+
+  <section class="hero">
+    <div class="glow a-bounce" style="--t:3s"></div>
+    <div class="cake1 photo a-cardL" style="--t:3s" data-crop="post01 2 158 232 138"></div>
+    <div class="cake2 photo a-cardR" style="--t:3.3s" data-crop="post01 200 206 212 126"></div>
+    <div class="seal a-seal" style="--t:3.9s">Bolos de<b>festa</b></div>
+  </section>
+
+  <section class="sizes">
+    <span class="ribbon a-flip" style="--t:4.6s">Tamanhos</span>
+    <div class="tokens">
+      <div class="tok a-pop" style="--t:4.9s"><b>15</b>fatias</div>
+      <div class="tok a-pop" style="--t:5.05s"><b>25</b>fatias</div>
+      <div class="tok a-pop" style="--t:5.2s"><b>30</b>fatias</div>
+      <div class="tok a-pop" style="--t:5.35s"><b>40</b>fatias</div>
+      <div class="tok a-pop" style="--t:5.5s"><b>50</b>fatias</div>
+    </div>
+  </section>
+
+  <section class="monte">
+    <article class="panel a-cardL" style="--t:6.1s">
+      <h2>Monte o seu bolo</h2>
+      <div class="cols">
+        <div class="a-left" style="--t:6.6s"><h3>MASSAS</h3><ul><li>Chocolate</li><li>Baunilha</li><li>Ninho</li><li>Coco</li></ul></div>
+        <div class="a-left" style="--t:6.85s"><h3>RECHEIOS</h3><ul><li>Brigadeiro</li><li>Branquinho</li><li>Ninho</li><li>Prestígio</li></ul></div>
+        <div class="a-left" style="--t:7.1s"><h3>COBERTURAS</h3><ul><li>Ganache chocolate</li><li>Ganache branquinho</li><li>Creme Ninho</li><li>Chantininho</li><li>Prestígio</li></ul></div>
+      </div>
+    </article>
+    <div class="slice photo a-rise" style="--t:6.5s" data-crop="post07 180 160 345 300"></div>
+  </section>
+
+  <section class="caseiros">
+    <article class="panel a-cardU" style="--t:7.9s">
+      <div class="head"><span class="ribbon">Também temos</span><h2>Bolos caseiros</h2><div class="note">Coberturas: brigadeiro, Nutella,<br>doce de leite, goiabada e +</div></div>
+      <div class="flav">
+        <span class="a-pop" style="--t:8.3s">Chocolate</span><span class="a-pop" style="--t:8.4s">Cenoura</span>
+        <span class="a-pop" style="--t:8.5s">Ninho</span><span class="a-pop" style="--t:8.6s">Laranja</span>
+        <span class="a-pop" style="--t:8.7s">Fubá</span><span class="a-pop" style="--t:8.8s">Coco</span>
+        <span class="a-pop" style="--t:8.9s">Paçoca</span>
+      </div>
+    </article>
+  </section>
+
+  <section class="cta">
+    <div class="agenda a-fade" style="--t:11.4s">Agenda de janeiro aberta!</div>
+    <div class="btn a-cta" style="--t:11.8s">Faça sua encomenda</div>
+    <div class="contact a-fade" style="--t:12.6s"></div>
+  </section>
+</div>
+<script src="hm.js"></script>
+</body>
+</html>

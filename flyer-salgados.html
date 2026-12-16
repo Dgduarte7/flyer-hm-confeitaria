@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Flyer 3D – HM Confeitaria – Salgados e Festa na Caixa</title>
+<!--
+  Salgados e festa na caixa. Fotos recortadas por hm.js (data-crop); ?video liga as animações.
+  PNG: node video-render/render.js png flyer-salgados.html flyer-salgados.png
+  MP4: node video-render/render.js video "flyer-salgados.html?video" video-salgados.mp4 15
+-->
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@600;700;800;900&display=block" rel="stylesheet">
+<link rel="stylesheet" href="hm.css">
+<link rel="stylesheet" href="anim.css">
+<link rel="stylesheet" href="hm-anim.css">
+<style>
+  .salg h1.x3d{font-size:186px}
+  .salg .tagline{margin-top:30px}
+  .hero{position:relative;z-index:2;width:1000px;height:350px;margin:40px auto 0;perspective:1300px}
+  .hero .glow{position:absolute;left:-40px;top:-30px;width:600px;height:420px;border-radius:50%;
+    background:radial-gradient(ellipse,rgba(255,255,255,.95),rgba(255,255,255,0) 68%)}
+  .tray{position:absolute;left:10px;top:10px;width:470px;height:330px;transform:rotateY(12deg)}
+  .coxinha{position:absolute;left:350px;top:190px;width:170px;height:170px;z-index:3}
+  .hero .panel{position:absolute;right:0;top:20px;width:470px;height:310px;padding:24px 26px;transform:rotateY(-8deg)}
+  .hero h2{font-size:46px;margin-top:12px}
+  .types{display:flex;gap:10px;margin-top:14px}
+  .types span{flex:1;text-align:center;padding:12px 6px;border-radius:16px;color:#fff;font:800 21px/1 'Poppins',sans-serif;text-transform:uppercase;
+    background:linear-gradient(180deg,#8a4b2f,#5b2a1d);box-shadow:0 6px 0 var(--choc4),0 12px 14px rgba(44,17,10,.3),inset 0 2px 0 rgba(255,255,255,.25)}
+  .hero .desc{margin-top:16px;font-size:22px}
+
+  .festa{position:relative;z-index:2;width:1000px;margin:56px auto 0;perspective:1400px}
+  .festa .panel{height:236px;padding:22px 26px 0 490px;transform:rotateX(7deg)}
+  .festa .photo{position:absolute;left:26px;top:34px;width:440px;height:166px}
+  .festa h2{font-size:58px;line-height:1}
+  .festa .desc{margin-top:10px;font-size:23px}
+  .festa .flav{margin-top:14px}
+  .festa .seal{right:-26px;top:-70px;width:140px;height:140px;font-size:16px}
+  .festa .seal b{font-size:36px}
+
+  .kit{position:relative;z-index:2;text-align:center;margin-top:46px}
+  .eq{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:58px}
+  .eq .op{font:400 64px/1 'Lobster',cursive;color:var(--choc2);text-shadow:0 4px 0 #fff}
+  .chip3d{width:168px;height:150px;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:14px;position:relative;
+    background:linear-gradient(180deg,#fff,#ffe3eb);box-shadow:0 0 0 5px var(--rose3),0 12px 0 5px var(--rose5),0 26px 26px rgba(126,27,61,.4);
+    font:800 22px/1 'Poppins',sans-serif;color:var(--choc2);text-transform:uppercase}
+  .chip3d .ico{position:absolute;left:50%;top:-34px;width:116px;height:116px;margin-left:-58px}
+  .chip3d.final{width:200px;background:linear-gradient(180deg,#ff9ab5,#ec6189 60%,#c23a63);color:#fff;justify-content:center;padding:0;
+    font:400 44px/1 'Lobster',cursive;text-transform:none;text-shadow:0 3px 0 var(--rose5)}
+</style>
+</head>
+<body>
+<div class="flyer salg" data-slam="2.05" data-ring-y="420" data-sway="9.6" data-sweeps="2.35,9.9,13.6">
+  <div class="rays"></div>
+  <div class="dots-bg"></div>
+
+  <header>
+    <div class="brandrow">
+      <div class="logo a-badge" style="--t:.3s"></div>
+      <div class="brand">
+        <small class="a-fade" style="--t:.7s">CONFEITARIA ARTESANAL</small>
+        <span class="x3d a-zoom" style="--t:.9s" data-text="HM Confeitaria">HM Confeitaria</span>
+      </div>
+    </div>
+    <div class="title-wrap"><h1 class="x3d a-slam" style="--t:1.6s" data-text="Salgados">Salgados</h1></div>
+    <div class="tagline a-fade" style="--t:2.6s">Pra deixar sua festa <b>completa</b></div>
+  </header>
+
+  <section class="hero">
+    <div class="glow a-bounce" style="--t:3s"></div>
+    <div class="tray photo a-cardL" style="--t:3s" data-crop="post01 382 166 203 190"></div>
+    <div class="coxinha photo round a-wiggle" style="--t:3.6s" data-crop="hl-salgados 40 56 78 78"></div>
+    <article class="panel a-cardR" style="--t:3.4s">
+      <span class="ribbon">Salgadinhos</span>
+      <h2>Para festas e eventos</h2>
+      <div class="types">
+        <span class="a-pop" style="--t:4s">Fritos</span><span class="a-pop" style="--t:4.15s">Assados</span><span class="a-pop" style="--t:4.3s">Caseiros</span>
+      </div>
+      <div class="desc a-fade" style="--t:4.6s">Coxinha, bolinha de queijo, mini salgados <b>e muito mais!</b></div>
+    </article>
+  </section>
+
+  <section class="festa">
+    <article class="panel a-cardU" style="--t:5.4s">
+      <div class="photo a-bounce" style="--t:5.8s" data-crop="post05 298 250 342 126"></div>
+      <span class="ribbon">Festa em casa</span>
+      <h2>Festa na Caixa</h2>
+      <div class="desc a-fade" style="--t:6.3s">Bolo, docinhos e salgados <b>numa caixa só!</b> Monte a sua do seu jeito.</div>
+      <div class="seal a-seal" style="--t:6.6s">Monte a<b>sua</b></div>
+    </article>
+  </section>
+
+  <section class="kit">
+    <span class="ribbon a-flip" style="--t:7.4s">Kits festa completos</span>
+    <div class="eq">
+      <div class="chip3d a-pop" style="--t:7.8s"><div class="ico photo round" data-crop="post01 20 170 196 150"></div>Bolo</div>
+      <span class="op a-pop" style="--t:8s">+</span>
+      <div class="chip3d a-pop" style="--t:8.2s"><div class="ico photo round" data-crop="post07 40 120 200 200"></div>Docinhos</div>
+      <span class="op a-pop" style="--t:8.4s">+</span>
+      <div class="chip3d a-pop" style="--t:8.6s"><div class="ico photo round" data-crop="post01 430 240 110 110"></div>Salgados</div>
+      <span class="op a-pop" style="--t:8.8s">=</span>
+      <div class="chip3d final a-price" style="--t:9.1s;--p:10.4s">Festa<br>pronta!</div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="agenda a-fade" style="--t:11.4s">Agenda de janeiro aberta!</div>
+    <div class="btn a-cta" style="--t:11.8s">Faça sua encomenda</div>
+    <div class="contact a-fade" style="--t:12.6s"></div>
+  </section>
+</div>
+<script src="hm.js"></script>
+</body>
+</html>
